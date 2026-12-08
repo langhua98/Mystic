@@ -1,0 +1,6 @@
+Mystic.xcodeproj/
+Mystic/Info.plist
+build/
+Payload/
+*.ipa
+.DS_Store
