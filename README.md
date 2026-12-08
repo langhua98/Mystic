@@ -7,6 +7,10 @@
 2. 手机和电脑连同一个 WiFi（在外面就两边都装 Tailscale，用 100. 开头的地址）。
 3. 打开 App，填地址，点连接。第一次会问「允许查找本地网络设备」，点允许。
 
+## 下载
+最新安装包直链（每次打包自动更新）：
+https://github.com/langhua98/Mystic/releases/download/latest/Mystic-unsigned.ipa
+
 ## 打包
 推到 `main` 分支，或在 GitHub 的 Actions 页面手动点「Run workflow」，
 云端 macOS 会自动编译，在这次运行的页面底部下载 `Mystic-unsigned-ipa`（解压后是 `Mystic-unsigned.ipa`）。
