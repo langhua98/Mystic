@@ -67,7 +67,7 @@ struct ChatListView: View {
             }
             .navigationDestination(for: ChatRoute.self) { r in
                 if let api = app.api {
-                    ChatView(model: ChatModel(api: api, chatId: r.id, title: r.title))
+                    ChatView(model: ChatModel(app: app, api: api, chatId: r.id, title: r.title))
                 }
             }
             .task {

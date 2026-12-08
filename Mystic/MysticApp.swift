@@ -47,6 +47,7 @@ extension Color {
 struct ConnectView: View {
     @EnvironmentObject var app: AppModel
     @FocusState private var focused: Bool
+    @FocusState private var remoteFocused: Bool
 
     var body: some View {
         ScrollView {
@@ -79,12 +80,30 @@ struct ConnectView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
 
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("户外连接码（在外面用）").font(.subheadline.weight(.medium)).foregroundStyle(Theme.text)
+                    TextField("https://…#…", text: $app.remoteText, axis: .vertical)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .lineLimit(1...3)
+                        .font(.system(.footnote, design: .monospaced))
+                        .focused($remoteFocused)
+                        .padding(12)
+                        .background(Color.white)
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    Text("两个都填的话：在家自动走 WiFi，出门自动走云端中转。")
+                        .font(.caption).foregroundStyle(Theme.faint)
+                }
+
                 if let err = app.connectError {
                     Text(err).font(.footnote).foregroundStyle(Theme.bad)
                 }
 
                 Button {
                     focused = false
+                    remoteFocused = false
                     Task { await app.connect() }
                 } label: {
                     HStack {
@@ -101,7 +120,10 @@ struct ConnectView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text("地址在哪看？").font(.subheadline.weight(.medium))
-                    Text("在电脑上打开 Mystic，找「手机连接」，里面写着「家里 WiFi」的那个地址就是。手机要和电脑连同一个 WiFi；在外面用的话，手机和电脑都装上 Tailscale，填 100. 开头的那个地址。")
+                    Text("电脑地址：在电脑上打开 Mystic，找「手机连接」，里面写着「家里 WiFi」的那个地址就是，手机要和电脑连同一个 WiFi。")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.muted)
+                    Text("户外连接码：电脑上运行 mystic_bridge.py 后会显示一整行 https://…#…，完整复制过来。它相当于电脑的钥匙，别发给别人。")
                         .font(.footnote)
                         .foregroundStyle(Theme.muted)
                     Text("第一次连接时 iPhone 会问「允许查找本地网络设备」，要点允许。")
@@ -117,7 +139,7 @@ struct ConnectView: View {
         .background(Theme.bg.ignoresSafeArea())
         .task {
             // 记住过地址的话，打开就自动连
-            if !app.autoConnectTried && !app.serverText.isEmpty && !app.connected {
+            if !app.autoConnectTried && !(app.serverText.isEmpty && app.remoteText.isEmpty) && !app.connected {
                 app.autoConnectTried = true
                 await app.connect()
             }
