@@ -79,9 +79,10 @@ struct Item: Decodable, Identifiable, Hashable {
     var seconds: Double?
     var usage: JSON?
     var model: String?
+    var streaming: Bool?   // 电脑那边还在边想边出字
 
     enum K: String, CodingKey {
-        case id, type, text, steps, prompt, options, confirm, picked, local, seconds, usage, model
+        case id, type, text, steps, prompt, options, confirm, picked, local, seconds, usage, model, streaming
     }
 
     init(from decoder: Decoder) throws {
@@ -103,6 +104,7 @@ struct Item: Decodable, Identifiable, Hashable {
         seconds = try? c.decode(Double.self, forKey: .seconds)
         usage = try? c.decode(JSON.self, forKey: .usage)
         model = try? c.decode(String.self, forKey: .model)
+        streaming = try? c.decode(Bool.self, forKey: .streaming)
     }
 }
 

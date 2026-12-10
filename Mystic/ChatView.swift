@@ -227,7 +227,7 @@ struct ItemView: View {
                     .textSelection(.enabled)
             }
         case "assistant":
-            Text(markdown(item.text ?? ""))
+            (Text(markdown(item.text ?? "")) + Text(item.streaming == true ? " ▍" : "").foregroundColor(Theme.text.opacity(0.5)))
                 .font(Theme.serif)
                 .foregroundStyle(Theme.text)
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -89,7 +89,7 @@ final class ChatModel: ObservableObject {
             while !Task.isCancelled {
                 guard let self else { return }
                 await self.refresh()
-                let wait: UInt64 = self.running ? 700_000_000 : 2_500_000_000
+                let wait: UInt64 = self.running ? 150_000_000 : 2_500_000_000   // 有任务在跑时 0.15 秒问一次，回答才能一点点出字
                 try? await Task.sleep(nanoseconds: wait)
             }
         }
