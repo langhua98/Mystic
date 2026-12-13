@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嘉峪关昼夜</title>
+<meta name="claude:search" content="一幅会动的嘉峪关插画：关楼、城墙和长城在祁连山下经历拂晓、正午、黄昏和深夜，驼队缓缓走过戈壁出关西行，烽燧在黄昏依次点火。可以暂停、拖动时间轴或跳到某个时辰，下方有关城的关键数字、历史年表、布局示意图和两则传说。类似动态绘本或景区导览海报。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8c38e,#1c130e);--ink:light-dark(#2a1a10,#f0e1ca);--soft:light-dark(#5a3b24,#c9b293);--panel:light-dark(#dcae74,#2a1d15);--red:light-dark(#a8281f,#ee6b4f);--line:light-dark(rgba(42,26,16,.22),rgba(240,225,202,.18))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC","STSong",serif;line-height:1.1;margin:0}
+.stage{position:relative;height:clamp(380px,66vh,760px);overflow:hidden;background:#16203e}
+#sc{display:block;width:100%;height:100%}
+.title{position:absolute;left:max(5vw,16px);top:clamp(16px,3.5vw,40px);color:#fff;text-shadow:0 1px 14px rgba(20,10,5,.45);pointer-events:none}
+.title h1{font-size:clamp(36px,5.4vw,52px);font-weight:900;letter-spacing:.08em}
+.title p{margin:.4em 0 0;font-size:clamp(15px,1.6vw,17px)}
+.clock{position:absolute;right:max(5vw,16px);top:clamp(16px,3.5vw,40px);color:#fff;text-align:right;text-shadow:0 1px 12px rgba(20,10,5,.5);pointer-events:none;max-width:46%}
+.clock b{display:block;font:900 clamp(22px,3vw,30px)/1.1 "Noto Serif SC",serif}
+.clock span{font-size:15px}
+.lab text{font:500 17px "Noto Sans SC",sans-serif;fill:#fff;stroke:rgba(30,15,5,.5);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+.plq{font:600 14px "Noto Serif SC",serif;fill:#e8c464;text-anchor:middle}
+.ctl{background:#20140e;color:#f0e1ca;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(5vw,16px)}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #8a6a50;background:transparent;color:#f0e1ca;cursor:pointer}
+button:hover{border-color:#f0e1ca}
+button:focus-visible,input:focus-visible{outline:3px solid #ffcf6a;outline-offset:2px}
+#play{background:#c8342a;border-color:#c8342a;color:#fff;min-width:88px}
+#t{flex:1 1 220px;accent-color:#e05a3c;height:44px}
+.ph{display:flex;flex-wrap:wrap;gap:8px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(28px,3.8vw,44px);font-weight:900;margin-bottom:.55em}
+h3{font-size:22px;margin-bottom:.4em}
+p{max-width:68ch;margin:0 0 1em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);margin-top:28px;padding-top:24px;border-top:2px solid var(--ink)}
+.figs b{display:block;font:900 clamp(30px,4.2vw,48px)/1.05 "Noto Serif SC",serif;color:var(--red);white-space:nowrap}
+.figs span{display:block;margin-top:6px;color:var(--soft)}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl b{font:900 clamp(26px,3vw,34px)/1 "Noto Serif SC",serif}
+.tl small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.plan{display:block;width:100%;min-width:520px;height:auto;color:var(--ink)}
+.scroll{overflow-x:auto;margin-top:8px}
+.plan text{font:500 16px "Noto Sans SC",sans-serif;fill:currentColor}
+.legend{padding:20px 0;border-top:2px solid var(--ink)}
+.legend+.legend{border-top-width:1px;border-color:var(--line)}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.clock span{display:none}}
+</style>
+</head>
+<body>
+
+<div class="stage">
+<svg id="sc" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="嘉峪关关城在祁连山下从拂晓到深夜的动画">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" style="stop-color:var(--skyT)"/>
+    <stop offset="1" style="stop-color:var(--skyB)"/>
+  </linearGradient>
+  <radialGradient id="sg"><stop offset="0" style="stop-color:var(--sun);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--sun);stop-opacity:0"/></radialGradient>
+  <radialGradient id="mg"><stop offset="0" stop-color="#e8ecff" stop-opacity=".35"/><stop offset="1" stop-color="#e8ecff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fg"><stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="wg"><stop offset="0" stop-color="#ffc66b" stop-opacity=".5"/><stop offset="1" stop-color="#ffc66b" stop-opacity="0"/></radialGradient>
+  <path id="crest" d="M0,694 C300,676 560,700 800,690 C1060,680 1320,674 1600,690"/>
+</defs>
+
+<rect width="1600" height="800" fill="url(#sky)"/>
+<g id="stars"></g>
+<circle id="halo" r="150" fill="url(#sg)"/>
+<circle id="sun" r="34" fill="var(--sun)"/>
+<g id="moon"><circle r="90" fill="url(#mg)"/><circle r="24" fill="#f3efe2"/><circle cx="-7" cy="-5" r="5" fill="#d9d4c4"/><circle cx="8" cy="6" r="3.5" fill="#d9d4c4"/></g>
+<g id="clouds"></g>
+
+<path id="far" fill="var(--far)"/>
+<path id="farSnow" fill="var(--snow)"/>
+<path id="farSh" fill="var(--farS)" opacity=".55"/>
+<path id="mid" fill="var(--mid)"/>
+<path id="midSh" fill="#000" opacity=".14"/>
+<rect y="548" width="1600" height="252" fill="var(--gobi)"/>
+<g id="specks" fill="var(--sandS)" opacity=".5"></g>
+<g id="gw"></g>
+<g id="bea"></g>
+
+<g id="fort">
+  <rect x="545" y="452" width="510" height="40" fill="var(--wallS)"/>
+  <path d="M545,448 H1055" stroke="var(--wallS)" stroke-width="8" stroke-dasharray="7 7"/>
+  <g id="tA"></g>
+  <rect x="476" y="560" width="690" height="14" fill="#000" opacity=".16"/>
+  <rect x="470" y="478" width="660" height="84" fill="var(--wall)"/>
+  <rect x="1130" y="478" width="12" height="84" fill="var(--wallS)"/>
+  <path d="M470,473 H1130" stroke="var(--wall)" stroke-width="10" stroke-dasharray="10 8"/>
+  <path d="M470,500 H1130 M470,522 H1130 M470,544 H1130" stroke="var(--wallS)" stroke-width="1.5" opacity=".45"/>
+  <rect x="470" y="550" width="660" height="12" fill="var(--wallS)" opacity=".55"/>
+  <path d="M770,562 V528 A30,30 0 0 1 830,528 V562Z" fill="#1d120c"/>
+  <rect x="774" y="486" width="52" height="21" fill="#2a1a12"/>
+  <text x="800" y="502" class="plq">嘉峪关</text>
+  <rect x="700" y="466" width="200" height="12" fill="var(--wallS)"/>
+  <g id="tB"></g>
+</g>
+
+<path id="dune" fill="var(--sand)"/>
+<path d="M0,742 C240,724 420,760 700,752 C980,744 1220,716 1600,738 L1600,800 L0,800Z" fill="var(--sandS)" opacity=".55"/>
+<g id="car"><path id="rope" fill="none" stroke="var(--camel)" stroke-width="1.6"/></g>
+<g id="dust" fill="#fff"></g>
+<path d="M-20,800 C110,744 250,718 380,722 C470,726 540,764 610,800Z" fill="var(--sand)"/>
+<path d="M380,722 C440,738 480,770 510,800 L610,800 C540,764 470,726 380,722Z" fill="var(--sandS)"/>
+<path d="M1120,800 C1240,760 1360,744 1460,746 C1530,748 1580,770 1620,790 L1620,800Z" fill="var(--sand)"/>
+<path d="M1460,746 C1500,760 1530,782 1545,800 L1620,800 L1620,790 C1580,770 1530,748 1460,746Z" fill="var(--sandS)"/>
+
+<g class="lab">
+  <text x="310" y="302" text-anchor="middle">祁连山</text>
+  <text x="722" y="322" text-anchor="end">嘉峪关楼</text>
+  <text x="322" y="538" text-anchor="middle">长城</text>
+  <text x="176" y="516">烽燧</text>
+  <text id="carLab" text-anchor="middle">出关西行的驼队</text>
+</g>
+</svg>
+<div class="title"><h1>嘉峪关</h1><p>天下第一雄关</p></div>
+<div class="clock" aria-live="polite"><b id="phN">黄昏</b><span id="phT"></span></div>
+</div>
+
+<div class="ctl">
+  <button id="play" type="button">暂停</button>
+  <input id="t" type="range" min="0" max="239" step="1" value="80" aria-label="一天中的时刻">
+  <div class="ph">
+    <button type="button" data-h="6">拂晓</button>
+    <button type="button" data-h="12">正午</button>
+    <button type="button" data-h="18.7">黄昏</button>
+    <button type="button" data-h="23">深夜</button>
+  </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>守在河西走廊最窄处的关</h2>
+  <p>嘉峪关在今甘肃嘉峪关市西南，是明长城西端的关隘。南面是终年积雪的祁连山，北面是黑山，河西走廊在两山之间骤然收窄，关城正好卡在咽喉上。往东是中原腹地，往西出关，就是通往西域的丝绸之路。</p>
+  <div class="figs">
+    <div><b>约 15 km</b><span>关前走廊的宽度</span></div>
+    <div><b>168 年</b><span>从夯土小城到关防完备</span></div>
+    <div><b>约 10.7 m</b><span>内城城墙高度</span></div>
+    <div><b>约 2.5 万 m²</b><span>内城面积</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>从土城到雄关</h2>
+  <ol class="tl">
+    <li><b>1372</b><div>征虏大将军冯胜选定嘉峪山麓设关，先筑起一座夯土小城。<small>明洪武五年</small></div></li>
+    <li><b>1495</b><div>肃州兵备道李端澄主持修建关楼，嘉峪关有了高踞城头的门楼。<small>明弘治八年</small></div></li>
+    <li><b>1506</b><div>续建内城东西两座城楼：东为光化楼，西为柔远楼。<small>明正德元年</small></div></li>
+    <li><b>1539</b><div>加固关城，增修外城、敌楼与角楼，并向两翼修筑长城、布设烽燧，关防体系至此完备。<small>明嘉靖十八年</small></div></li>
+    <li><b>1987</b><div>长城（嘉峪关为其重要组成部分）列入《世界遗产名录》。</div></li>
+  </ol>
+  <p class="note">年代依通行史料，个别细节各家说法略有出入。</p>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>一座关，几道门</h2>
+    <p>从东往西出关，要连过好几道门：内城东西各开一门，门外都套着瓮城，来敌即使攻破外门，也会被困在瓮城里挨打；西面再加一道罗城，正中开门，嘉峪关楼就建在上面。外围还有外城和壕沟。</p>
+    <div class="scroll"><svg class="plan" viewBox="0 0 600 300" role="img" aria-label="嘉峪关关城布局示意图">
+      <rect x="20" y="20" width="560" height="260" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6" opacity=".55"/>
+      <text x="34" y="46">外城</text>
+      <text x="566" y="46" text-anchor="end" opacity=".7">示意，非比例</text>
+      <rect x="100" y="42" width="16" height="216" fill="currentColor" opacity=".85"/>
+      <rect x="96" y="139" width="24" height="22" fill="var(--red)"/>
+      <text x="58" y="104" text-anchor="middle">罗城</text>
+      <text x="58" y="156" text-anchor="middle">嘉峪关楼</text>
+      <rect x="155" y="120" width="55" height="60" fill="none" stroke="currentColor" stroke-width="6"/>
+      <rect x="440" y="120" width="55" height="60" fill="none" stroke="currentColor" stroke-width="6"/>
+      <text x="182" y="204" text-anchor="middle">西瓮城</text>
+      <text x="467" y="204" text-anchor="middle">东瓮城</text>
+      <rect x="210" y="70" width="230" height="160" fill="none" stroke="currentColor" stroke-width="9"/>
+      <rect x="203" y="63" width="14" height="14" fill="currentColor"/><rect x="433" y="63" width="14" height="14" fill="currentColor"/>
+      <rect x="203" y="223" width="14" height="14" fill="currentColor"/><rect x="433" y="223" width="14" height="14" fill="currentColor"/>
+      <rect x="203" y="142" width="14" height="16" fill="var(--red)"/>
+      <rect x="433" y="142" width="14" height="16" fill="var(--red)"/>
+      <text x="255" y="108" text-anchor="middle">柔远楼</text>
+      <text x="395" y="108" text-anchor="middle">光化楼</text>
+      <text x="325" y="206" text-anchor="middle" style="font-size:20px;font-weight:700">内城</text>
+      <path d="M565,150 H35" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 5"/>
+      <circle r="7" fill="var(--red)"><animateMotion dur="7s" repeatCount="indefinite" path="M565,150 H35"/></circle>
+      <text x="300" y="266" text-anchor="middle">红点：自东向西出关的路线</text>
+    </svg></div>
+  </div>
+  <div>
+    <h3 style="margin-top:.4em;font-size:clamp(24px,2.6vw,30px)">两则关城传说</h3>
+    <div class="legend">
+      <h3>定城砖</h3>
+      <p>相传修关前，工匠易开占算好了所需的砖数。关城完工，恰好只剩下一块，便被放在西瓮城门楼后檐的台上，人称“定城砖”，至今还在原处。</p>
+    </div>
+    <div class="legend">
+      <h3>击石燕鸣</h3>
+      <p>在关城里拿石块敲击城墙，会传回“啾啾”的回声，像燕子在叫。民间为它附会出一对燕子的悲伤故事；实际上是高墙与瓮城围合形成的回声。</p>
+    </div>
+    <footer>上方插画为艺术再现，建筑比例与方位作了简化。</footer>
+  </div>
+</div></section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+const svg=$('sc');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const line=p=>p.map(q=>q.join(',')).join(' L');
+
+/* stars */
+const stars=$('stars');
+for(let i=0;i<110;i++)el('circle',{cx:(rnd()*1600).toFixed(1),cy:(rnd()*450).toFixed(1),r:(.5+rnd()*1.4).toFixed(2),fill:'#fff',opacity:(.35+rnd()*.65).toFixed(2)},stars);
+
+/* far range: Qilian */
+const far=[[0,470],[70,430],[130,445],[200,362],[245,392],[310,322],[370,376],[430,348],[505,405],[570,384],[650,432],[730,414],[810,446],[900,424],[980,442],[1060,404],[1125,428],[1205,378],[1270,410],[1345,368],[1425,414],[1505,392],[1600,432]];
+$('far').setAttribute('d','M'+line(far)+' L1600,600 L0,600Z');
+let sh='',sn='';
+for(let i=1;i<far.length-1;i++){
+  const [x,y]=far[i],[lx,ly]=far[i-1],[rx,ry]=far[i+1];
+  if(y<ly&&y<ry){
+    sh+=`M${x},${y} L${rx},${ry} L${x},${Math.max(ly,ry)+40}Z`;
+    if(y<420){const f=.34,a=[x+(lx-x)*f,y+(ly-y)*f],b=[x+(rx-x)*f,y+(ry-y)*f];
+      sn+=`M${a} L${x},${y} L${b} L${x+(b[0]-x)*.5},${y+(b[1]-y)*.62+6} L${x},${y+(Math.min(a[1],b[1])-y)*.72} L${x+(a[0]-x)*.5},${y+(a[1]-y)*.52+8}Z`;}
+  }
+}
+$('farSnow').setAttribute('d',sn);$('farSh').setAttribute('d',sh);
+
+/* mid hills */
+const mid=[[0,522],[130,512],[270,527],[410,530],[540,541],[700,546],[960,548],[1060,522],[1150,514],[1240,472],[1320,494],[1420,470],[1520,480],[1600,472]];
+$('mid').setAttribute('d','M'+line(mid)+' L1600,600 L0,600Z');
+$('midSh').setAttribute('d','M1240,472 L1320,494 L1240,560Z M1420,470 L1520,480 L1420,560Z M130,512 L270,527 L130,560Z');
+
+/* gobi stones */
+for(let i=0;i<70;i++)el('ellipse',{cx:(rnd()*1600).toFixed(0),cy:(566+rnd()*120).toFixed(0),rx:(1.5+rnd()*3).toFixed(1),ry:1.2},$('specks'));
+
+/* Great Wall */
+const gw=$('gw');
+[[[-10,532],[110,538],[240,549],[370,553],[470,550]],[[1130,550],[1235,546],[1325,532],[1415,514],[1515,503],[1610,498]]].forEach(p=>{
+  const top='M'+line(p);
+  el('path',{d:top+' L'+p.slice().reverse().map(([x,y])=>x+','+(y+16)).join(' L')+'Z',fill:'var(--wallS)'},gw);
+  el('path',{d:top,stroke:'var(--wall)','stroke-width':5,fill:'none'},gw);
+  el('path',{d:top,transform:'translate(0,-5)',stroke:'var(--wall)','stroke-width':7,'stroke-dasharray':'5 6',fill:'none'},gw);
+});
+
+/* beacon towers */
+const fires=[];
+[[150,538],[1462,506]].forEach(([x,y],i)=>{
+  const g=$('bea');
+  el('path',{d:`M${x-17},${y} L${x-12},${y-40} L${x+12},${y-40} L${x+17},${y}Z`,fill:'var(--wall)'},g);
+  el('path',{d:`M${x+2},${y} L${x+2},${y-40} L${x+12},${y-40} L${x+17},${y}Z`,fill:'var(--wallS)'},g);
+  el('rect',{x:x-14,y:y-45,width:28,height:5,fill:'var(--wallS)'},g);
+  const f=el('g',{opacity:0},g);
+  el('circle',{cx:x,cy:y-56,r:50,fill:'url(#fg)'},f);
+  const a=el('path',{d:'M-10,0 Q-11,-15 -2,-28 Q0,-17 5,-22 Q11,-11 10,0Z',fill:'#ffa940'},f);
+  const b=el('path',{d:'M-5,0 Q-5,-9 0,-16 Q5,-8 5,0Z',fill:'#fff1b0'},f);
+  fires.push({f,a,b,x,y:y-44,ph:i*2.1});
+});
+
+/* towers */
+const flags=[],glows=[];
+const roof=(cx,y,w,h)=>{const l=cx-w/2,r=cx+w/2;return `M${l},${y-h*.25} Q${cx},${y+h*.15} ${r},${y-h*.25} Q${cx+w*.36},${y-h*.42} ${cx+w*.3},${y-h*.62} L${cx+w*.2},${y-h} L${cx-w*.2},${y-h} L${cx-w*.3},${y-h*.62} Q${cx-w*.36},${y-h*.42} ${l},${y-h*.25}Z`};
+function tower(g,cx,base,s,n){
+  glows.push(el('ellipse',{cx,cy:base-30*s*n,rx:130*s,ry:40+40*s*n,fill:'url(#wg)',opacity:0},g));
+  let y=base,ry=0,rw=0;
+  for(let i=0;i<n;i++){
+    const bw=(130-i*30)*s,bh=(i?24:32)*s,last=i===n-1,rh=(last?30:20)*s;rw=bw+46*s;
+    el('rect',{x:cx-bw/2,y:y-bh,width:bw,height:bh,fill:'var(--win)'},g);
+    const k=Math.max(3,5-i);
+    for(let j=0;j<k;j++)el('rect',{x:cx-bw/2+j*(bw-6*s)/(k-1),y:y-bh,width:6*s,height:bh,fill:'var(--pillar)'},g);
+    el('rect',{x:cx-bw/2-4*s,y:y-7*s,width:bw+8*s,height:7*s,fill:'var(--roof)'},g);
+    el('path',{d:roof(cx,y-bh,rw,rh),fill:'var(--roof)'},g);
+    el('path',{d:`M${cx-rw/2},${y-bh-rh*.25} Q${cx},${y-bh+rh*.15} ${cx+rw/2},${y-bh-rh*.25}`,stroke:'var(--wall)','stroke-width':2.2*s,fill:'none',opacity:.8},g);
+    ry=y-bh-rh;y=y-bh-rh*.62;
+  }
+  el('circle',{cx:cx-rw*.2,cy:ry-2*s,r:3.5*s,fill:'var(--roof)'},g);
+  el('circle',{cx:cx+rw*.2,cy:ry-2*s,r:3.5*s,fill:'var(--roof)'},g);
+  el('line',{x1:cx,y1:ry,x2:cx,y2:ry-34*s,stroke:'var(--roof)','stroke-width':2*s},g);
+  flags.push({e:el('path',{fill:'#c8342a'},g),x:cx,y:ry-34*s,L:26*s,ph:rnd()*6});
+}
+tower($('tA'),610,452,.72,2);tower($('tA'),990,452,.72,2);
+tower($('tB'),492,476,.45,1);tower($('tB'),1108,476,.45,1);
+tower($('tB'),800,466,1.15,3);
+
+/* clouds */
+const clouds=[],cg=$('clouds');
+for(let i=0;i<4;i++){const g=el('g',{},cg),w=130+rnd()*130;
+  el('ellipse',{cx:0,cy:0,rx:w*.5,ry:10,fill:'var(--snow)'},g);
+  el('ellipse',{cx:-w*.15,cy:-10,rx:w*.22,ry:14,fill:'var(--snow)'},g);
+  el('ellipse',{cx:w*.13,cy:-8,rx:w*.2,ry:11,fill:'var(--snow)'},g);
+  clouds.push({g,x:rnd()*1900,y:150+rnd()*120,v:5+rnd()*9});}
+
+/* dunes + ground lookup */
+const crest=$('crest');
+$('dune').setAttribute('d',crest.getAttribute('d')+' L1600,800 L0,800Z');
+const gy=new Float32Array(1601).fill(690),seen=new Uint8Array(1601),cl=crest.getTotalLength();
+for(let i=0;i<=1200;i++){const p=crest.getPointAtLength(cl*i/1200),x=Math.round(p.x);if(x>=0&&x<=1600){gy[x]=p.y;seen[x]=1}}
+for(let x=1;x<=1600;x++)if(!seen[x])gy[x]=gy[x-1];
+const gyAt=x=>gy[Math.max(0,Math.min(1600,Math.round(x)))];
+
+/* dust */
+const dust=[];
+for(let i=0;i<40;i++)dust.push({e:el('circle',{r:(.8+rnd()*1.6).toFixed(1)},$('dust')),x:rnd()*1600,y:570+rnd()*220,v:30+rnd()*50,ph:rnd()*6});
+
+/* caravan */
+const car=$('car'),cams=[];
+const BODY='M2,-36 Q0,-48 10,-52 Q16,-72 26,-54 Q31,-50 36,-54 Q44,-73 52,-52 Q58,-48 62,-46 Q70,-60 74,-72 Q78,-80 86,-78 L92,-74 Q92,-70 86,-69 Q82,-66 80,-60 Q74,-40 64,-32 Q56,-26 46,-27 L14,-27 Q4,-28 2,-36Z';
+for(let c=0;c<3;c++){
+  const g=el('g',{},car),ls=[];
+  el('ellipse',{cx:46,cy:1,rx:48,ry:5,fill:'#000',opacity:.18},g);
+  [12,22,48,58].forEach(x=>ls.push({x,e:el('line',{x1:x,y1:-30,x2:x,y2:0,stroke:'var(--camel)','stroke-width':6,'stroke-linecap':'round'},g)}));
+  const b=el('g',{},g);
+  el('path',{d:BODY,fill:'var(--camel)'},b);
+  el('rect',{x:21,y:-58,width:18,height:14,rx:3,fill:c===1?'#c8342a':'var(--pillar)'},b);
+  el('path',{d:'M3,-38 Q-7,-34 -5,-22',stroke:'var(--camel)','stroke-width':3,fill:'none','stroke-linecap':'round'},b);
+  cams.push({g,b,ls});
+}
+const man=el('g',{},car);
+el('ellipse',{cx:0,cy:1,rx:12,ry:3,fill:'#000',opacity:.18},man);
+const mL=[-2,2].map(x=>el('line',{x1:x,y1:-14,x2:x,y2:0,stroke:'var(--camel)','stroke-width':3.5,'stroke-linecap':'round'},man));
+const mb=el('g',{},man);
+el('path',{d:'M-8,-12 L-6,-34 Q0,-38 6,-34 L8,-12Z',fill:'var(--camel)'},mb);
+el('circle',{cx:0,cy:-41,r:5.5,fill:'var(--camel)'},mb);
+el('path',{d:'M-11,-45 Q0,-52 11,-45 Q0,-43 -11,-45Z',fill:'var(--camel)'},mb);
+el('line',{x1:7,y1:-30,x2:14,y2:0,stroke:'var(--camel)','stroke-width':2.2},mb);
+const rope=$('rope'),carLab=$('carLab');
+
+/* palette by hour */
+const KH=[5,6.5,9,12,16,18.3,19.8,23,29];
+const VARS=['skyT','skyB','far','farS','snow','mid','gobi','sand','sandS','wall','wallS','roof','win','camel','sun','pillar'];
+const PAL=[
+ ['#141a3a','#4a4a78','#3a3d5e','#2b2d48','#9ea4c4','#2c2a3e','#3a3446','#4a3f4e','#352d3c','#5a4a58','#3e3240','#2a2a36','#ffbf66','#241c24','#ff9a5a','#3a2028'],
+ ['#4b5a92','#f6a873','#8a7c9c','#6a5d80','#ffd8c8','#6e5450','#a87a5c','#c98f62','#93603f','#c98a5e','#8a5a42','#3a3a44','#5a2e22','#4a2e22','#ffb070','#7a2e22'],
+ ['#3d86cf','#cfe4ee','#97a9c2','#7488a6','#ffffff','#9c7d66','#d4ab7a','#e4b77c','#b8885a','#dcac78','#a1744e','#3e4848','#4a2a20','#6a4428','#fff2c8','#9a3324'],
+ ['#2c78c4','#bfe0f2','#a5b8cc','#7f92ad','#ffffff','#a8886c','#dcb582','#ecc184','#c29462','#e4b680','#a8794f','#435050','#4a2a20','#6e4629','#fffbe8','#9e3424'],
+ ['#3a7cc0','#e6d6b4','#a49eae','#7c7890','#fff4e6','#9c7660','#d6a670','#e6b072','#b07c4c','#dea46c','#9a6a44','#3e4646','#4a2a20','#64402a','#ffe2a0','#963224'],
+ ['#2f2c5e','#f2783a','#7a5c7c','#56405e','#ffb58c','#5e3c36','#a86a42','#cf8248','#8e5232','#d4824a','#7a4430','#2e2c34','#7a3a22','#2a1814','#ff7a3a','#6e2418'],
+ ['#141a40','#5a3e6a','#3e3a5c','#2c2a46','#a4a0c4','#2e2838','#4a3a42','#5a4448','#3c2e34','#6a4a4c','#46323a','#22222c','#ffb85a','#1e1418','#ff6a3a','#3a1e24'],
+ ['#05081a','#16203e','#222a44','#181e34','#7c88a8','#161a2a','#24263a','#2c2c40','#1e1e2e','#3a3a52','#262638','#16161f','#ffc46a','#121218','#ff6a3a','#2a1a22']
+];
+const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+const P=PAL.map(r=>r.map(hex));P.push(P[0]);
+const up=(x,a,b)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
+
+const PH=[[5,'拂晓','第一缕光落在关楼的飞檐上'],[7,'上午','驼队自东而来，准备出关'],[11,'正午','祁连山的积雪在烈日下发亮'],[15,'午后','风起，戈壁上扬起细沙'],[17.6,'黄昏','烽燧举火，一座接一座传向远方'],[19.8,'入夜','关楼灯火亮起，星垂戈壁']];
+const phN=$('phN'),phT=$('phT'),slider=$('t'),playB=$('play');
+let lastPh='';
+
+let h=reduce?18.9:8.2,T=22,playing=!reduce,dragging=false,dirty=true;
+const DAY=48;
+
+function render(){
+  /* colours */
+  const x=h<5?h+24:h;let i=0;while(KH[i+1]<x)i++;
+  const k=up(x,KH[i],KH[i+1]);
+  VARS.forEach((v,j)=>{const a=P[i][j],b=P[i+1][j];svg.style.setProperty('--'+v,'rgb('+a.map((c,m)=>Math.round(c+(b[m]-c)*k)).join(',')+')')});
+  const hh=h<12?h+24:h,n=up(hh,18.6,20)*(1-up(hh,28.6,30.2));
+  stars.setAttribute('opacity',n.toFixed(3));
+  cg.setAttribute('opacity',((1-n)*.75).toFixed(3));
+  $('dust').setAttribute('opacity',(.32*(1-.7*n)).toFixed(3));
+  glows.forEach(g=>g.setAttribute('opacity',(n*.9).toFixed(3)));
+
+  /* sun & moon */
+  const sf=(h-5.3)/13.7,sv=sf>=0&&sf<=1;
+  const sx=100+sf*1400,sy=610-Math.sin(Math.PI*sf)*440;
+  ['sun','halo'].forEach(id=>{const e=$(id);e.setAttribute('cx',sx);e.setAttribute('cy',sy);e.setAttribute('opacity',sv?1:0)});
+  const mf=(hh-19)/11,mv=mf>=0&&mf<=1;
+  $('moon').setAttribute('transform',`translate(${100+mf*1400},${600-Math.sin(Math.PI*mf)*400})`);
+  $('moon').setAttribute('opacity',mv?up(mf,0,.08)*(1-up(mf,.92,1)):0);
+
+  /* beacons, lit one after another */
+  fires.forEach((F,j)=>{const f=up(hh,18.2+j*.6,18.7+j*.6)*(1-up(hh,29.3,29.9));F.f.setAttribute('opacity',f.toFixed(3));
+    if(f>0){const s=.85+.18*Math.sin(T*13+F.ph)+.08*Math.sin(T*23+F.ph);const tr=`translate(${F.x},${F.y}) scale(1,${s.toFixed(3)})`;F.a.setAttribute('transform',tr);F.b.setAttribute('transform',tr)}});
+
+  /* flags */
+  flags.forEach(F=>{const a=Math.sin(T*6+F.ph)*F.L*.14,b=Math.sin(T*6+F.ph+1.3)*F.L*.12,{x,y,L}=F;
+    F.e.setAttribute('d',`M${x},${y} Q${x+L*.5},${y+a} ${x+L},${y+L*.18+b} Q${x+L*.5},${y+L*.38+a} ${x},${y+L*.45}Z`)});
+
+  /* clouds & dust */
+  clouds.forEach(c=>c.g.setAttribute('transform',`translate(${((c.x+T*c.v)%1900)-150},${c.y})`));
+  dust.forEach(d=>{d.e.setAttribute('cx',((d.x+T*d.v)%1640-20).toFixed(1));d.e.setAttribute('cy',(d.y+Math.sin(T*1.5+d.ph)*6).toFixed(1))});
+
+  /* caravan, walking east to west */
+  const X=((T*38)%2400)-400,my=gyAt(X);
+  man.setAttribute('transform',`translate(${X.toFixed(1)},${my.toFixed(1)})`);
+  const sw=Math.sin(T*7)*22;
+  mL[0].setAttribute('transform',`rotate(${sw.toFixed(1)} -2 -14)`);mL[1].setAttribute('transform',`rotate(${(-sw).toFixed(1)} 2 -14)`);
+  mb.setAttribute('transform',`translate(0,${(-Math.abs(Math.sin(T*7))*1.3).toFixed(2)})`);
+  let rd='',px=X-6,py=my-28;
+  cams.forEach((c,j)=>{
+    const cx=X-130-j*110,cy=gyAt(cx+46),p=T*5.5+j*1.3;
+    c.g.setAttribute('transform',`translate(${cx.toFixed(1)},${cy.toFixed(1)})`);
+    c.ls.forEach((l,q)=>l.e.setAttribute('transform',`rotate(${(Math.sin(p+(q===0||q===3?0:Math.PI))*15).toFixed(1)} ${l.x} -30)`));
+    const bob=-Math.abs(Math.cos(p))*2;
+    c.b.setAttribute('transform',`translate(0,${bob.toFixed(2)})`);
+    const nx=cx+92,ny=cy-73+bob;
+    rd+=`M${px.toFixed(1)},${py.toFixed(1)} Q${((px+nx)/2).toFixed(1)},${(Math.max(py,ny)+10).toFixed(1)} ${nx.toFixed(1)},${ny.toFixed(1)} `;
+    px=cx-5;py=cy-22+bob;
+  });
+  rope.setAttribute('d',rd);
+  carLab.setAttribute('x',(X-130).toFixed(1));carLab.setAttribute('y',(gyAt(X-130)-96).toFixed(1));
+
+  /* clock */
+  let ph=PH[PH.length-1];for(const q of PH)if(h>=q[0])ph=q;
+  const hm=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60)).padStart(2,'0');
+  if(ph[1]!==lastPh){phN.textContent=ph[1];lastPh=ph[1]}
+  phT.textContent=hm+'　'+ph[2];
+  if(!dragging)slider.value=Math.round(h*10)%240;
+}
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(playing){h=(h+dt*24/DAY)%24;T+=dt;dirty=true}
+  if(dirty){render();dirty=false}
+  requestAnimationFrame(frame);
+}
+
+playB.addEventListener('click',()=>{playing=!playing;playB.textContent=playing?'暂停':'播放'});
+slider.addEventListener('pointerdown',()=>dragging=true);
+addEventListener('pointerup',()=>dragging=false);
+slider.addEventListener('input',()=>{h=slider.value/10;dirty=true});
+document.querySelectorAll('.ph button').forEach(b=>b.addEventListener('click',()=>{h=+b.dataset.h;dirty=true}));
+if(reduce){playB.textContent='播放';document.querySelector('.plan').pauseAnimations()}
+render();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
