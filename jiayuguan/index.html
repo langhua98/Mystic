@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>嘉峪关昼夜</title>
-<meta name="claude:search" content="一幅会动的嘉峪关插画，以约 23 秒的宣传片式开场开始：黑场淡入、遮幅黑边、镜头推拉、日出到黄昏的延时和毛笔字标题。随后是关楼、城墙和长城在祁连山下经历拂晓、正午、黄昏和深夜，驼队缓缓走过戈壁出关西行，烽燧在黄昏依次点火。可以暂停、拖动时间轴或跳到某个时辰，下方有关城的关键数字、历史年表、布局示意图和两则传说。类似动态绘本或景区导览海报。">
+<meta name="claude:search" content="一幅会动的嘉峪关插画，附带一部约 2 分钟的有声宣传片：配乐、中文旁白和字幕，镜头推拉、驼队跟拍、从日出到深夜的延时、烽燧传火和毛笔字标题。之后是关楼、城墙和长城在祁连山下经历拂晓、正午、黄昏和深夜，驼队缓缓走过戈壁出关西行，烽燧在黄昏依次点火。可以暂停、拖动时间轴或跳到某个时辰，下方有关城的关键数字、历史年表、布局示意图和两则传说。类似动态绘本或景区导览海报。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
@@ -55,11 +55,11 @@ p{max-width:68ch;margin:0 0 1em}
 footer{font-size:14px;color:var(--soft)}
 .stage::before,.stage::after{content:'';position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.2s ease;z-index:3;pointer-events:none}
 .stage::before{top:0}.stage::after{bottom:0}
-.stage.intro::before,.stage.intro::after{height:10%}
+.stage.intro::before,.stage.intro::after{height:12%}
 .title,.clock,#sc .lab{transition:opacity 1s}
 .intro .title,.intro .clock,.intro #sc .lab{opacity:0}
 #veil{position:absolute;inset:0;background:#000;pointer-events:none;transition:opacity 1.8s ease;z-index:5}
-.cap{position:absolute;left:0;right:0;bottom:calc(10% + 18px);margin:0;max-width:none;padding:0 16px;text-align:center;color:#fff;font:600 clamp(18px,2.4vw,26px)/1.4 "Noto Serif SC",serif;letter-spacing:.18em;text-shadow:0 2px 16px rgba(0,0,0,.7);opacity:0;transition:opacity 1.1s;z-index:4;pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:0;height:12%;display:flex;align-items:center;justify-content:center;margin:0;max-width:none;padding:0 16px;text-align:center;color:#f3e6cf;font:600 clamp(16px,2vw,22px)/1.3 "Noto Serif SC",serif;letter-spacing:.14em;opacity:0;transition:opacity 1.1s;z-index:4;pointer-events:none}
 .cap.on{opacity:1}
 .card{position:absolute;left:max(6vw,16px);top:21%;display:grid;justify-items:start;gap:14px;color:#fff;z-index:4;pointer-events:none;text-shadow:0 2px 26px rgba(20,8,0,.55);transition:opacity 1.2s}
 .card .row{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
@@ -71,9 +71,17 @@ footer{font-size:14px;color:var(--soft)}
 .card.subon .sub{opacity:1}
 .card.out{opacity:0}
 .nt,.nt *{transition:none!important}
-@media(max-width:700px){.cap{bottom:calc(10% + 68px)}.card{left:0;right:0;top:13%;justify-items:center}.card .sub{letter-spacing:.25em}}
-.skip{position:absolute;right:max(5vw,16px);bottom:calc(10% + 12px);z-index:6;background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.5);display:none}
+@media(max-width:700px){.cap{letter-spacing:.04em}.card{left:0;right:0;top:13%;justify-items:center}.card .sub{letter-spacing:.25em}}
+.skip{position:absolute;right:max(5vw,16px);top:max(4px,calc(6% - 22px));z-index:6;background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.5);display:none}
 .intro .skip{display:block}
+.stage.poster .skip{display:none}
+.pst{position:absolute;left:0;right:0;bottom:calc(12% + 18px);display:none;justify-items:center;gap:6px;z-index:6;color:#fff;text-align:center;padding:0 16px}
+.stage.poster .pst{display:grid}
+.pst p{margin:0;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.go{background:#c8342a;border-color:#c8342a;color:#fff;font-size:18px;min-height:52px;padding:0 30px;border-radius:26px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.go:hover{background:#d84436;border-color:#f0e1ca}
+.link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.st{position:absolute;left:max(5vw,16px);top:max(4px,calc(6% - 22px));line-height:44px;margin:0;color:#fff;font-size:14px;z-index:6;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 @media(prefers-reduced-motion:reduce){.big,.seal,.cap,.card,#veil,.stage::before,.stage::after{transition:none}}
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.clock span{display:none}}
@@ -81,7 +89,7 @@ footer{font-size:14px;color:var(--soft)}
 </head>
 <body>
 
-<div class="stage intro">
+<div class="stage intro poster">
 <svg id="sc" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="嘉峪关关城在祁连山下从拂晓到深夜的动画">
 <defs>
   <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="800">
@@ -159,18 +167,18 @@ footer{font-size:14px;color:var(--soft)}
 </g>
 </svg>
 <div class="title"><h1>嘉峪关</h1><p>天下第一雄关</p></div>
-<div class="clock" aria-live="polite"><b id="phN">黄昏</b><span id="phT"></span></div>
-<p class="cap" id="c1">祁连山下，戈壁尽头</p>
-<p class="cap" id="c2">一座关城，守了六百多年</p>
-<p class="cap" id="c3">西出此关，便是西域</p>
+<div class="clock"><b id="phN">黄昏</b><span id="phT"></span></div>
+<p class="cap" id="cap"></p>
 <div class="card" id="card"><div class="row"><span class="big">天下雄关</span><span class="seal">嘉峪关</span></div><p class="sub">明长城西端 · 甘肃嘉峪关</p></div>
-<button class="skip" id="skip" type="button">跳过开场</button>
+<button class="skip" id="skip" type="button">跳过</button>
+<p class="st" id="st"></p>
+<div class="pst"><button id="go" type="button" class="go">▶ 播放宣传片</button><p>约 2 分钟，有音乐和旁白，请打开声音</p><button id="noFilm" type="button" class="link">直接看昼夜动画</button></div>
 <div id="veil" style="opacity:1"></div>
 </div>
 
 <div class="ctl">
   <button id="play" type="button">暂停</button>
-  <button id="replay" type="button">重播开场</button>
+  <button id="replay" type="button">重播宣传片</button>
   <input id="t" type="range" min="0" max="239" step="1" value="80" aria-label="一天中的时刻">
   <div class="ph">
     <button type="button" data-h="6">拂晓</button>
@@ -458,52 +466,82 @@ function render(){
   if(!dragging)slider.value=Math.round(h*10)%240;
 }
 
-/* opening sequence: parallax camera + timelapse + title card */
-const stage=document.querySelector('.stage'),veil=$('veil'),card=$('card'),caps=[$('c1'),$('c2'),$('c3')];
+/* promo film: parallax camera + timelapse, driven by the soundtrack's clock */
+const stage=document.querySelector('.stage'),veil=$('veil'),card=$('card'),cap=$('cap'),st=$('st');
 const LAY=[['L0',.05],['L1',.35],['L2',.6],['L3',1],['L4',1.25]].map(([id,d])=>({e:$(id),d}));
 function cam(fx,fy,Z){LAY.forEach(({e,d})=>{
   if(Z===1&&fx===800&&fy===400){e.removeAttribute('transform');return}
   const z=1+(Z-1)*d,cx=800+(fx-800)*d,cy=400+(fy-400)*d;
   e.setAttribute('transform',`translate(800,400) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(2)},${(-cy).toFixed(2)})`)})}
-/* [seconds, focus x, focus y, zoom, hour] */
-const KF=[[0,330,330,1.9,4.9],[3.5,390,350,1.72,5.6],[8,800,400,1.45,7.2],[12,800,370,2.1,9.6],[15,520,400,1.25,16.9],[19.5,570,400,1.2,18.8],[23,800,400,1,19.1]];
+const narrow=()=>svg.clientWidth<svg.clientHeight*1.3;
+/* [seconds, focus x (null = follow the caravan), focus y, zoom, hour] */
+const KF=[[0,330,330,1.9,4.9],[6,360,345,1.8,5.4],[12,260,420,1.55,6.3],[20,170,460,1.75,7.0],[28,520,430,1.35,8.0],[36,800,420,1.2,9.0],[44,800,380,2.0,10.0],[52,800,480,2.6,11.0],[58,800,560,1.7,12.0],[62,null,600,1.6,12.5],[78,null,600,1.55,15.0],[82,330,430,1.35,16.8],[86,380,425,1.3,18.4],[92,1180,430,1.3,19.3],[97,800,400,1.0,19.8],[104,800,300,1.3,21.5],[112,560,400,1.25,22.6],[124,580,400,1.2,23.0],[128,800,400,1,23.2]];
+/* narration: [start, end, text] */
+const CAPS=[[3.0,7.36,"祁连山的雪，化成了河西走廊的水。"],[13.0,18.79,"在这条走廊最窄的地方，南有祁连山，北有黑山。"],[20.8,25.17,"两山之间，只留下一道十几公里宽的口子。"],[29.0,34.55,"一三七二年，明朝在这里，筑起了一座土城。"],[36.5,43.42,"此后一百六十多年，关楼、城楼、罗城、长城，一样一样加了上去。"],[46.5,50.53,"城门上方，写着三个字：嘉峪关。"],[53.5,56.52,"人们叫它，天下第一雄关。"],[61.0,68.29,"驼铃从东方来。丝绸、茶叶和瓷器，从这里出关，走向西域。"],[72.0,75.83,"出了这道门，就是另一个世界。"],[84.0,86.7,"黄昏时分，烽燧举火。"],[89.0,93.19,"一座接着一座，把消息传向远方。"],[98.0,102.42,"六百多年过去了。战火远了，驼铃也远了。"],[105.5,111.24,"关城还在。它守着这条走廊，也守着一段历史。"],[116.0,118.1,"这里是，嘉峪关。"]];
+const END=128,TOFF=21.6;
+const CUES=[[112.8,()=>card.classList.add('on')],[114.6,()=>card.classList.add('stamp')],[115.3,()=>card.classList.add('subon')],[125.5,()=>{card.classList.add('out');stage.classList.remove('intro')}]];
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
-const CUES=[[.6,()=>caps[0].classList.add('on')],[3.6,()=>caps[0].classList.remove('on')],[4.4,()=>caps[1].classList.add('on')],[7.6,()=>caps[1].classList.remove('on')],[8.6,()=>caps[2].classList.add('on')],[11.8,()=>caps[2].classList.remove('on')],[13.6,()=>card.classList.add('on')],[15.3,()=>card.classList.add('stamp')],[15.9,()=>card.classList.add('subon')],[21.4,()=>{card.classList.add('out');stage.classList.remove('intro')}]];
-const intro={on:false,s:0,c:0};
-function direct(){
-  const s=intro.s;
-  while(intro.c<CUES.length&&CUES[intro.c][0]<=s)CUES[intro.c++][1]();
-  if(s>=KF[KF.length-1][0]){endIntro();return}
+const audio=new Audio('soundtrack.mp3');audio.preload='auto';
+const film={on:false,c:0,ci:-1,s:0,silent:false};
+const ftime=()=>film.silent?film.s:audio.currentTime;
+function direct(s){
+  while(film.c<CUES.length&&CUES[film.c][0]<=s)CUES[film.c++][1]();
+  let ci=-1;CAPS.forEach((q,i)=>{if(s>=q[0]&&s<q[1])ci=i});
+  if(ci!==film.ci){film.ci=ci;if(ci>=0){cap.textContent=CAPS[ci][2];cap.classList.add('on')}else cap.classList.remove('on')}
+  if(s>=END){endFilm(false);return}
+  T=s+TOFF;
+  const carX=((T*38)%2400)-400,fol=Math.max(300,Math.min(1300,carX-170));
   let i=0;while(i<KF.length-2&&KF[i+1][0]<=s)i++;
-  const a=KF[i],b=KF[i+1],k=ease(Math.max(0,Math.min(1,(s-a[0])/(b[0]-a[0])))),L=j=>a[j]+(b[j]-a[j])*k;
-  let fx=L(1);if(s>12&&svg.clientWidth<svg.clientHeight*1.3)fx=800+(fx-800)*.2;
+  const a=KF[i],b=KF[i+1],k=ease(Math.max(0,Math.min(1,(s-a[0])/(b[0]-a[0])))),
+    v=(q,j)=>j===1&&q[1]===null?fol:q[j],L=j=>v(a,j)+(v(b,j)-v(a,j))*k;
+  let fx=L(1);if(s>108&&narrow())fx=800+(fx-800)*.2;
   cam(fx,L(2),L(3));h=L(4);
 }
-function resetOverlay(){caps.forEach(c=>c.classList.remove('on'));card.className='card nt';requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('nt')))}
-function startIntro(){
-  resetOverlay();intro.on=true;intro.s=0;intro.c=0;stage.classList.add('intro');
-  veil.style.transition='none';veil.style.opacity=1;void veil.offsetWidth;veil.style.transition='';veil.style.opacity=0;
-  playing=true;playB.textContent='暂停';direct();dirty=true;
+function resetOverlay(){cap.classList.remove('on');card.className='card nt';requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('nt')))}
+function showPoster(){
+  stage.classList.add('poster','intro');card.className='card nt on stamp subon';
+  h=18.9;cam(narrow()?752:560,400,1.25);dirty=true;
 }
-function endIntro(){intro.on=false;cam(800,400,1);stage.classList.remove('intro');resetOverlay();veil.style.opacity=0;dirty=true}
-$('skip').addEventListener('click',endIntro);
-$('replay').addEventListener('click',startIntro);
+function leavePoster(){stage.classList.remove('poster','intro');card.className='card nt';cam(800,400,1);dirty=true}
+function startFilm(){
+  film.on=true;film.c=0;film.ci=-1;film.s=0;film.silent=false;
+  stage.classList.remove('poster');stage.classList.add('intro');resetOverlay();
+  veil.style.transition='none';veil.style.opacity=1;void veil.offsetWidth;veil.style.transition='';veil.style.opacity=0;
+  playing=true;playB.textContent='暂停';
+  try{audio.currentTime=0}catch(e){}
+  const p=audio.play();if(p&&p.catch)p.catch(()=>{film.silent=true;st.textContent='声音没能播放，先无声观看'});
+  direct(0);dirty=true;
+}
+function endFilm(stop){
+  film.on=false;if(stop)audio.pause();
+  cam(800,400,1);stage.classList.remove('intro','poster');resetOverlay();veil.style.opacity=0;st.textContent='';dirty=true;
+}
+audio.addEventListener('waiting',()=>{if(film.on&&!film.silent)st.textContent='正在载入声音…'});
+audio.addEventListener('playing',()=>{st.textContent=''});
+audio.addEventListener('error',()=>{if(film.on&&!film.silent){film.silent=true;film.s=audio.currentTime||0;st.textContent='声音没能载入，先无声观看'}});
+audio.addEventListener('ended',()=>{if(film.on)endFilm(false)});
+$('go').addEventListener('click',startFilm);
+$('replay').addEventListener('click',startFilm);
+$('noFilm').addEventListener('click',leavePoster);
+$('skip').addEventListener('click',()=>endFilm(true));
+const exitFilm=()=>{if(film.on)endFilm(true);else if(stage.classList.contains('poster'))leavePoster()};
 
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(playing){if(intro.on){intro.s+=dt;direct()}else h=(h+dt*24/DAY)%24;T+=dt;dirty=true}
+  if(film.on){if(playing&&film.silent)film.s+=dt;direct(ftime());dirty=true}
+  else if(playing){if(!stage.classList.contains('poster'))h=(h+dt*24/DAY)%24;T+=dt;dirty=true}
   if(dirty){render();dirty=false}
   requestAnimationFrame(frame);
 }
 
-playB.addEventListener('click',()=>{playing=!playing;playB.textContent=playing?'暂停':'播放'});
+playB.addEventListener('click',()=>{playing=!playing;playB.textContent=playing?'暂停':'播放';if(film.on&&!film.silent){if(playing)audio.play().catch(()=>{});else audio.pause()}});
 slider.addEventListener('pointerdown',()=>dragging=true);
 addEventListener('pointerup',()=>dragging=false);
-slider.addEventListener('input',()=>{if(intro.on)endIntro();h=slider.value/10;dirty=true});
-document.querySelectorAll('.ph button').forEach(b=>b.addEventListener('click',()=>{if(intro.on)endIntro();h=+b.dataset.h;dirty=true}));
-if(reduce){playB.textContent='播放';document.querySelector('.plan').pauseAnimations();stage.classList.remove('intro');veil.style.opacity=0}
-else startIntro();
+slider.addEventListener('input',()=>{exitFilm();h=slider.value/10;dirty=true});
+document.querySelectorAll('.ph button').forEach(b=>b.addEventListener('click',()=>{exitFilm();h=+b.dataset.h;dirty=true}));
+if(reduce){playB.textContent='播放';playing=false;document.querySelector('.plan').pauseAnimations()}
+showPoster();veil.style.opacity=0;
 render();
 requestAnimationFrame(frame);
 }
