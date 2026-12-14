@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>嘉峪关昼夜</title>
-<meta name="claude:search" content="一幅会动的嘉峪关插画：关楼、城墙和长城在祁连山下经历拂晓、正午、黄昏和深夜，驼队缓缓走过戈壁出关西行，烽燧在黄昏依次点火。可以暂停、拖动时间轴或跳到某个时辰，下方有关城的关键数字、历史年表、布局示意图和两则传说。类似动态绘本或景区导览海报。">
+<meta name="claude:search" content="一幅会动的嘉峪关插画，以约 23 秒的宣传片式开场开始：黑场淡入、遮幅黑边、镜头推拉、日出到黄昏的延时和毛笔字标题。随后是关楼、城墙和长城在祁连山下经历拂晓、正午、黄昏和深夜，驼队缓缓走过戈壁出关西行，烽燧在黄昏依次点火。可以暂停、拖动时间轴或跳到某个时辰，下方有关城的关键数字、历史年表、布局示意图和两则传说。类似动态绘本或景区导览海报。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e8c38e,#1c130e);--ink:light-dark(#2a1a10,#f0e1ca);--soft:light-dark(#5a3b24,#c9b293);--panel:light-dark(#dcae74,#2a1d15);--red:light-dark(#a8281f,#ee6b4f);--line:light-dark(rgba(42,26,16,.22),rgba(240,225,202,.18))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -53,16 +53,38 @@ p{max-width:68ch;margin:0 0 1em}
 .legend{padding:20px 0;border-top:2px solid var(--ink)}
 .legend+.legend{border-top-width:1px;border-color:var(--line)}
 footer{font-size:14px;color:var(--soft)}
+.stage::before,.stage::after{content:'';position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.2s ease;z-index:3;pointer-events:none}
+.stage::before{top:0}.stage::after{bottom:0}
+.stage.intro::before,.stage.intro::after{height:10%}
+.title,.clock,#sc .lab{transition:opacity 1s}
+.intro .title,.intro .clock,.intro #sc .lab{opacity:0}
+#veil{position:absolute;inset:0;background:#000;pointer-events:none;transition:opacity 1.8s ease;z-index:5}
+.cap{position:absolute;left:0;right:0;bottom:calc(10% + 18px);margin:0;max-width:none;padding:0 16px;text-align:center;color:#fff;font:600 clamp(18px,2.4vw,26px)/1.4 "Noto Serif SC",serif;letter-spacing:.18em;text-shadow:0 2px 16px rgba(0,0,0,.7);opacity:0;transition:opacity 1.1s;z-index:4;pointer-events:none}
+.cap.on{opacity:1}
+.card{position:absolute;left:max(6vw,16px);top:21%;display:grid;justify-items:start;gap:14px;color:#fff;z-index:4;pointer-events:none;text-shadow:0 2px 26px rgba(20,8,0,.55);transition:opacity 1.2s}
+.card .row{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
+.big{font:400 clamp(50px,8vw,112px)/1.1 "Ma Shan Zheng","STKaiti","KaiTi",serif;clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.55,.1,.3,1);padding:0 .06em}
+.card.on .big{clip-path:inset(0 0 0 0)}
+.seal{writing-mode:vertical-rl;background:#c8342a;color:#fff;font:400 clamp(15px,1.9vw,24px)/1.05 "Ma Shan Zheng","STKaiti",serif;padding:.3em .22em;border-radius:3px;text-shadow:none;opacity:0;transform:scale(1.9) rotate(-8deg);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card.stamp .seal{opacity:1;transform:none}
+.card .sub{font:600 clamp(14px,1.7vw,19px)/1.4 "Noto Serif SC",serif;letter-spacing:.42em;opacity:0;transition:opacity 1.4s;margin:0;max-width:none}
+.card.subon .sub{opacity:1}
+.card.out{opacity:0}
+.nt,.nt *{transition:none!important}
+@media(max-width:700px){.cap{bottom:calc(10% + 68px)}.card{left:0;right:0;top:13%;justify-items:center}.card .sub{letter-spacing:.25em}}
+.skip{position:absolute;right:max(5vw,16px);bottom:calc(10% + 12px);z-index:6;background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.5);display:none}
+.intro .skip{display:block}
+@media(prefers-reduced-motion:reduce){.big,.seal,.cap,.card,#veil,.stage::before,.stage::after{transition:none}}
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.clock span{display:none}}
 </style>
 </head>
 <body>
 
-<div class="stage">
+<div class="stage intro">
 <svg id="sc" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="嘉峪关关城在祁连山下从拂晓到深夜的动画">
 <defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="800">
     <stop offset="0" style="stop-color:var(--skyT)"/>
     <stop offset="1" style="stop-color:var(--skyB)"/>
   </linearGradient>
@@ -70,22 +92,30 @@ footer{font-size:14px;color:var(--soft)}
   <radialGradient id="mg"><stop offset="0" stop-color="#e8ecff" stop-opacity=".35"/><stop offset="1" stop-color="#e8ecff" stop-opacity="0"/></radialGradient>
   <radialGradient id="fg"><stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
   <radialGradient id="wg"><stop offset="0" stop-color="#ffc66b" stop-opacity=".5"/><stop offset="1" stop-color="#ffc66b" stop-opacity="0"/></radialGradient>
-  <path id="crest" d="M0,694 C300,676 560,700 800,690 C1060,680 1320,674 1600,690"/>
+  <linearGradient id="fogG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--snow);stop-opacity:0"/><stop offset=".55" style="stop-color:var(--snow);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--snow);stop-opacity:0"/></linearGradient>
+  <path id="crest" d="M-600,700 C-300,690 -120,688 0,694 C300,676 560,700 800,690 C1060,680 1320,674 1600,690 C1800,700 2000,688 2200,696"/>
 </defs>
 
-<rect width="1600" height="800" fill="url(#sky)"/>
+<g id="L0">
+<rect x="-600" y="-700" width="2800" height="1500" fill="url(#sky)"/>
 <g id="stars"></g>
 <circle id="halo" r="150" fill="url(#sg)"/>
 <circle id="sun" r="34" fill="var(--sun)"/>
 <g id="moon"><circle r="90" fill="url(#mg)"/><circle r="24" fill="#f3efe2"/><circle cx="-7" cy="-5" r="5" fill="#d9d4c4"/><circle cx="8" cy="6" r="3.5" fill="#d9d4c4"/></g>
 <g id="clouds"></g>
-
+</g>
+<g id="L1">
 <path id="far" fill="var(--far)"/>
 <path id="farSnow" fill="var(--snow)"/>
 <path id="farSh" fill="var(--farS)" opacity=".55"/>
+<rect id="fog1" x="-700" y="380" width="3000" height="170" fill="url(#fogG)" opacity="0"/>
+</g>
+<g id="L2">
 <path id="mid" fill="var(--mid)"/>
 <path id="midSh" fill="#000" opacity=".14"/>
-<rect y="548" width="1600" height="252" fill="var(--gobi)"/>
+</g>
+<g id="L3">
+<rect x="-600" y="548" width="2800" height="700" fill="var(--gobi)"/>
 <g id="specks" fill="var(--sandS)" opacity=".5"></g>
 <g id="gw"></g>
 <g id="bea"></g>
@@ -106,18 +136,22 @@ footer{font-size:14px;color:var(--soft)}
   <rect x="700" y="466" width="200" height="12" fill="var(--wallS)"/>
   <g id="tB"></g>
 </g>
-
+<rect id="fog2" x="-700" y="515" width="3000" height="110" fill="url(#fogG)" opacity="0"/>
+</g>
+<g id="L4">
 <path id="dune" fill="var(--sand)"/>
-<path d="M0,742 C240,724 420,760 700,752 C980,744 1220,716 1600,738 L1600,800 L0,800Z" fill="var(--sandS)" opacity=".55"/>
+<path d="M-600,740 L0,742 C240,724 420,760 700,752 C980,744 1220,716 1600,738 L2200,740 L2200,1300 L-600,1300Z" fill="var(--sandS)" opacity=".55"/>
 <g id="car"><path id="rope" fill="none" stroke="var(--camel)" stroke-width="1.6"/></g>
 <g id="dust" fill="#fff"></g>
 <path d="M-20,800 C110,744 250,718 380,722 C470,726 540,764 610,800Z" fill="var(--sand)"/>
 <path d="M380,722 C440,738 480,770 510,800 L610,800 C540,764 470,726 380,722Z" fill="var(--sandS)"/>
 <path d="M1120,800 C1240,760 1360,744 1460,746 C1530,748 1580,770 1620,790 L1620,800Z" fill="var(--sand)"/>
 <path d="M1460,746 C1500,760 1530,782 1545,800 L1620,800 L1620,790 C1580,770 1530,748 1460,746Z" fill="var(--sandS)"/>
+<rect x="-600" y="799" width="2800" height="500" fill="var(--sandS)"/>
+</g>
 
 <g class="lab">
-  <text x="310" y="302" text-anchor="middle">祁连山</text>
+  <text x="430" y="330" text-anchor="middle">祁连山</text>
   <text x="722" y="322" text-anchor="end">嘉峪关楼</text>
   <text x="322" y="538" text-anchor="middle">长城</text>
   <text x="176" y="516">烽燧</text>
@@ -126,10 +160,17 @@ footer{font-size:14px;color:var(--soft)}
 </svg>
 <div class="title"><h1>嘉峪关</h1><p>天下第一雄关</p></div>
 <div class="clock" aria-live="polite"><b id="phN">黄昏</b><span id="phT"></span></div>
+<p class="cap" id="c1">祁连山下，戈壁尽头</p>
+<p class="cap" id="c2">一座关城，守了六百多年</p>
+<p class="cap" id="c3">西出此关，便是西域</p>
+<div class="card" id="card"><div class="row"><span class="big">天下雄关</span><span class="seal">嘉峪关</span></div><p class="sub">明长城西端 · 甘肃嘉峪关</p></div>
+<button class="skip" id="skip" type="button">跳过开场</button>
+<div id="veil" style="opacity:1"></div>
 </div>
 
 <div class="ctl">
   <button id="play" type="button">暂停</button>
+  <button id="replay" type="button">重播开场</button>
   <input id="t" type="range" min="0" max="239" step="1" value="80" aria-label="一天中的时刻">
   <div class="ph">
     <button type="button" data-h="6">拂晓</button>
@@ -219,8 +260,8 @@ const stars=$('stars');
 for(let i=0;i<110;i++)el('circle',{cx:(rnd()*1600).toFixed(1),cy:(rnd()*450).toFixed(1),r:(.5+rnd()*1.4).toFixed(2),fill:'#fff',opacity:(.35+rnd()*.65).toFixed(2)},stars);
 
 /* far range: Qilian */
-const far=[[0,470],[70,430],[130,445],[200,362],[245,392],[310,322],[370,376],[430,348],[505,405],[570,384],[650,432],[730,414],[810,446],[900,424],[980,442],[1060,404],[1125,428],[1205,378],[1270,410],[1345,368],[1425,414],[1505,392],[1600,432]];
-$('far').setAttribute('d','M'+line(far)+' L1600,600 L0,600Z');
+const far=[[-600,450],[-480,400],[-380,432],[-260,378],[-150,420],[-60,412],[0,470],[70,430],[130,445],[200,362],[245,392],[310,322],[370,376],[430,348],[505,405],[570,384],[650,432],[730,414],[810,446],[900,424],[980,442],[1060,404],[1125,428],[1205,378],[1270,410],[1345,368],[1425,414],[1505,392],[1600,432],[1700,400],[1790,372],[1880,420],[1990,385],[2100,430],[2200,440]];
+$('far').setAttribute('d','M'+line(far)+' L2200,1300 L-600,1300Z');
 let sh='',sn='';
 for(let i=1;i<far.length-1;i++){
   const [x,y]=far[i],[lx,ly]=far[i-1],[rx,ry]=far[i+1];
@@ -233,8 +274,8 @@ for(let i=1;i<far.length-1;i++){
 $('farSnow').setAttribute('d',sn);$('farSh').setAttribute('d',sh);
 
 /* mid hills */
-const mid=[[0,522],[130,512],[270,527],[410,530],[540,541],[700,546],[960,548],[1060,522],[1150,514],[1240,472],[1320,494],[1420,470],[1520,480],[1600,472]];
-$('mid').setAttribute('d','M'+line(mid)+' L1600,600 L0,600Z');
+const mid=[[-600,515],[-400,505],[-200,520],[0,522],[130,512],[270,527],[410,530],[540,541],[700,546],[960,548],[1060,522],[1150,514],[1240,472],[1320,494],[1420,470],[1520,480],[1600,472],[1700,490],[1850,470],[2000,500],[2200,490]];
+$('mid').setAttribute('d','M'+line(mid)+' L2200,1300 L-600,1300Z');
 $('midSh').setAttribute('d','M1240,472 L1320,494 L1240,560Z M1420,470 L1520,480 L1420,560Z M130,512 L270,527 L130,560Z');
 
 /* gobi stones */
@@ -242,7 +283,7 @@ for(let i=0;i<70;i++)el('ellipse',{cx:(rnd()*1600).toFixed(0),cy:(566+rnd()*120)
 
 /* Great Wall */
 const gw=$('gw');
-[[[-10,532],[110,538],[240,549],[370,553],[470,550]],[[1130,550],[1235,546],[1325,532],[1415,514],[1515,503],[1610,498]]].forEach(p=>{
+[[[-600,522],[-300,528],[-10,532],[110,538],[240,549],[370,553],[470,550]],[[1130,550],[1235,546],[1325,532],[1415,514],[1515,503],[1610,498],[1900,490],[2200,485]]].forEach(p=>{
   const top='M'+line(p);
   el('path',{d:top+' L'+p.slice().reverse().map(([x,y])=>x+','+(y+16)).join(' L')+'Z',fill:'var(--wallS)'},gw);
   el('path',{d:top,stroke:'var(--wall)','stroke-width':5,fill:'none'},gw);
@@ -298,7 +339,7 @@ for(let i=0;i<4;i++){const g=el('g',{},cg),w=130+rnd()*130;
 
 /* dunes + ground lookup */
 const crest=$('crest');
-$('dune').setAttribute('d',crest.getAttribute('d')+' L1600,800 L0,800Z');
+$('dune').setAttribute('d',crest.getAttribute('d')+' L2200,1300 L-600,1300Z');
 const gy=new Float32Array(1601).fill(690),seen=new Uint8Array(1601),cl=crest.getTotalLength();
 for(let i=0;i<=1200;i++){const p=crest.getPointAtLength(cl*i/1200),x=Math.round(p.x);if(x>=0&&x<=1600){gy[x]=p.y;seen[x]=1}}
 for(let x=1;x<=1600;x++)if(!seen[x])gy[x]=gy[x-1];
@@ -365,6 +406,9 @@ function render(){
   cg.setAttribute('opacity',((1-n)*.75).toFixed(3));
   $('dust').setAttribute('opacity',(.32*(1-.7*n)).toFixed(3));
   glows.forEach(g=>g.setAttribute('opacity',(n*.9).toFixed(3)));
+  const fogA=.16+.6*up(h,4.2,5.4)*(1-up(h,8.5,11.5));
+  $('fog1').setAttribute('opacity',fogA.toFixed(3));$('fog1').setAttribute('transform',`translate(${(Math.sin(T*.07)*150).toFixed(1)},0)`);
+  $('fog2').setAttribute('opacity',(fogA*.85).toFixed(3));$('fog2').setAttribute('transform',`translate(${(Math.sin(T*.05+2)*150).toFixed(1)},0)`);
 
   /* sun & moon */
   const sf=(h-5.3)/13.7,sv=sf>=0&&sf<=1;
@@ -414,10 +458,41 @@ function render(){
   if(!dragging)slider.value=Math.round(h*10)%240;
 }
 
+/* opening sequence: parallax camera + timelapse + title card */
+const stage=document.querySelector('.stage'),veil=$('veil'),card=$('card'),caps=[$('c1'),$('c2'),$('c3')];
+const LAY=[['L0',.05],['L1',.35],['L2',.6],['L3',1],['L4',1.25]].map(([id,d])=>({e:$(id),d}));
+function cam(fx,fy,Z){LAY.forEach(({e,d})=>{
+  if(Z===1&&fx===800&&fy===400){e.removeAttribute('transform');return}
+  const z=1+(Z-1)*d,cx=800+(fx-800)*d,cy=400+(fy-400)*d;
+  e.setAttribute('transform',`translate(800,400) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(2)},${(-cy).toFixed(2)})`)})}
+/* [seconds, focus x, focus y, zoom, hour] */
+const KF=[[0,330,330,1.9,4.9],[3.5,390,350,1.72,5.6],[8,800,400,1.45,7.2],[12,800,370,2.1,9.6],[15,520,400,1.25,16.9],[19.5,570,400,1.2,18.8],[23,800,400,1,19.1]];
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
+const CUES=[[.6,()=>caps[0].classList.add('on')],[3.6,()=>caps[0].classList.remove('on')],[4.4,()=>caps[1].classList.add('on')],[7.6,()=>caps[1].classList.remove('on')],[8.6,()=>caps[2].classList.add('on')],[11.8,()=>caps[2].classList.remove('on')],[13.6,()=>card.classList.add('on')],[15.3,()=>card.classList.add('stamp')],[15.9,()=>card.classList.add('subon')],[21.4,()=>{card.classList.add('out');stage.classList.remove('intro')}]];
+const intro={on:false,s:0,c:0};
+function direct(){
+  const s=intro.s;
+  while(intro.c<CUES.length&&CUES[intro.c][0]<=s)CUES[intro.c++][1]();
+  if(s>=KF[KF.length-1][0]){endIntro();return}
+  let i=0;while(i<KF.length-2&&KF[i+1][0]<=s)i++;
+  const a=KF[i],b=KF[i+1],k=ease(Math.max(0,Math.min(1,(s-a[0])/(b[0]-a[0])))),L=j=>a[j]+(b[j]-a[j])*k;
+  let fx=L(1);if(s>12&&svg.clientWidth<svg.clientHeight*1.3)fx=800+(fx-800)*.2;
+  cam(fx,L(2),L(3));h=L(4);
+}
+function resetOverlay(){caps.forEach(c=>c.classList.remove('on'));card.className='card nt';requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('nt')))}
+function startIntro(){
+  resetOverlay();intro.on=true;intro.s=0;intro.c=0;stage.classList.add('intro');
+  veil.style.transition='none';veil.style.opacity=1;void veil.offsetWidth;veil.style.transition='';veil.style.opacity=0;
+  playing=true;playB.textContent='暂停';direct();dirty=true;
+}
+function endIntro(){intro.on=false;cam(800,400,1);stage.classList.remove('intro');resetOverlay();veil.style.opacity=0;dirty=true}
+$('skip').addEventListener('click',endIntro);
+$('replay').addEventListener('click',startIntro);
+
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(playing){h=(h+dt*24/DAY)%24;T+=dt;dirty=true}
+  if(playing){if(intro.on){intro.s+=dt;direct()}else h=(h+dt*24/DAY)%24;T+=dt;dirty=true}
   if(dirty){render();dirty=false}
   requestAnimationFrame(frame);
 }
@@ -425,9 +500,10 @@ function frame(now){
 playB.addEventListener('click',()=>{playing=!playing;playB.textContent=playing?'暂停':'播放'});
 slider.addEventListener('pointerdown',()=>dragging=true);
 addEventListener('pointerup',()=>dragging=false);
-slider.addEventListener('input',()=>{h=slider.value/10;dirty=true});
-document.querySelectorAll('.ph button').forEach(b=>b.addEventListener('click',()=>{h=+b.dataset.h;dirty=true}));
-if(reduce){playB.textContent='播放';document.querySelector('.plan').pauseAnimations()}
+slider.addEventListener('input',()=>{if(intro.on)endIntro();h=slider.value/10;dirty=true});
+document.querySelectorAll('.ph button').forEach(b=>b.addEventListener('click',()=>{if(intro.on)endIntro();h=+b.dataset.h;dirty=true}));
+if(reduce){playB.textContent='播放';document.querySelector('.plan').pauseAnimations();stage.classList.remove('intro');veil.style.opacity=0}
+else startIntro();
 render();
 requestAnimationFrame(frame);
 }
